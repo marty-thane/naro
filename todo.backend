@@ -1,0 +1,8 @@
+improvement
+  remove networkx from requirements
+  do not use on_startup - create tables at different place
+
+experiment
+  nginx
+    cetificates
+    only allow requests from czechia

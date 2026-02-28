@@ -1,0 +1,81 @@
+# Ruff configuration for FastAPI (Python 3.13)
+
+target-version = "py313"
+line-length = 100
+indent-width = 4
+
+# Exclude common directories
+exclude = [
+    ".git",
+    ".venv",
+    "venv",
+    "__pycache__",
+    "migrations",
+    "alembic",
+    "build",
+    "dist",
+]
+
+[lint]
+# Enable a strong but practical ruleset
+select = [
+    # Core quality & correctness
+    "F",    # Pyflakes
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+
+    # Best practices
+    "B",    # flake8-bugbear
+    "UP",   # pyupgrade (Python 3.13)
+    "SIM",  # flake8-simplify
+    "C4",   # flake8-comprehensions
+
+    # Import hygiene
+    "I",    # isort
+
+    # Code clarity
+    "PL",   # pylint (subset, Ruff-curated)
+    "RUF",  # Ruff-specific rules
+
+    # FastAPI-friendly typing rules
+    "TC",   # flake8-type-checking
+]
+
+# Ignore rules that are noisy or conflict with FastAPI style
+ignore = [
+    "E203",     # Whitespace before ':'
+    "E501",     # Line length (handled by formatter)
+    "B008",     # FastAPI Depends() false positives
+    "PLR0913",  # Too many arguments (common in endpoints)
+    "PLR2004",  # Magic values (often fine in APIs)
+]
+
+# Allow autofix for everything safe
+fixable = ["ALL"]
+unfixable = []
+
+[lint.per-file-ignores]
+# __init__.py files often have unused imports
+"__init__.py" = ["F401"]
+
+# Tests often need looser rules
+"tests/**/*.py" = [
+    "S101",     # Allow assert
+    "PLR2004",  # Magic values in tests
+]
+
+[lint.isort]
+combine-as-imports = true
+force-sort-within-sections = true
+known-first-party = ["app"]
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+
+[lint.pyupgrade]
+keep-runtime-typing = false
+
+[format]
+# Ruff formatter (replaces black)
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+skip-magic-trailing-comma = false
