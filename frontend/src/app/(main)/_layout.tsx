@@ -7,7 +7,7 @@ export default function MainLayout() {
       screenOptions={{
         headerShown: true,
         headerShadowVisible: false,
-        headerTintColor: colors.brand.primary.base,
+        headerTintColor: colors.text.primary,
         headerStyle: {
           backgroundColor: colors.neutral.background,
         },
